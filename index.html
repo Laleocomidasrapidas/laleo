@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>La Leo - Comidas Rápidas</title>
+<style>
+  /* Reset y base */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fff;
+    color: #222;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  a {
+    text-decoration: none;
+    color: #e63946;
+  }
+  header {
+    background: #e63946;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  header h1 {
+    font-weight: 700;
+    font-size: 2em;
+    letter-spacing: 3px;
+  }
+  nav {
+    margin-top: 10px;
+  }
+  nav a {
+    font-weight: 600;
+    margin: 0 15px;
+    color: white;
+    transition: opacity 0.3s ease;
+  }
+  nav a:hover {
+    opacity: 0.7;
+  }
+  main {
+    flex: 1;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  section {
+    margin-bottom: 40px;
+  }
+  h2 {
+    color: #e63946;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e63946;
+    padding-bottom: 5px;
+    font-weight: 700;
+  }
+  /* Diseño del menú de productos */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+    gap: 20px;
+  }
+  .product-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    background: #fafafa;
+    box-shadow: 0 2px 8px rgb(230 57 70 / 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgb(230 57 70 / 0.4);
+  }
+  .product-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    object-fit: cover;
+    height: 180px;
+  }
+  .product-card h3 {
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .product-card p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 10px;
+  }
+  .price {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #e63946;
+  }
+
+  /* Formulario de contacto */
+  form {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(230, 57, 70, 0.2);
+  }
+  form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+  }
+  form input, form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+  }
+  form input:focus, form textarea:focus {
+    border-color: #e63946;
+    outline: none;
+  }
+  form button {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background 0.3s ease;
+  }
+  form button:hover {
+    background: #d62828;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 15px 0;
+    background: #f1f1f1;
+    color: #444;
+    font-size: 0.9em;
+  }
+
+  /* Animaciones / imágenes en movimiento */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    height: 300px;
+  }
+  .hero img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    animation: zoomInOut 15s ease-in-out infinite;
+  }
+  @keyframes zoomInOut {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav a {
+      margin: 0 8px;
+      font-size: 0.9em;
+    }
+    main {
+      padding: 0 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>La Leo - Comidas Rápidas</h1>
+  <nav>
+    <a href="#menu">Menú</a>
+    <a href="#inventario">Inventario</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" aria-label="Imagen principal de hamburguesas gourmet">
+    <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?auto=format&fit=crop&w=800&q=80" alt="Dos hamburguesas gourmet deliciosas" />
+  </section>
+
+  <section id="menu" aria-labelledby="titulo-menu">
+    <h2 id="titulo-menu">Nuestro Menú Destacado</h2>
+    <div class="menu-grid">
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Hamburguesa clásica con queso" />
+        <h3>Hamburguesa Clásica</h3>
+        <p>Deliciosa carne, queso cheddar, lechuga y tomate en pan artesanal.</p>
+        <p class="price">$15.000 COP</p>
+      </article>
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=80" alt="Papas fritas crocantes" />
+        <h3>Papas Fritas</h3>
+        <p>Crocantes y doradas, acompañamiento perfecto para tu hamburguesa.</p>
+        <p class="price">$7.000 COP</p>
+      </article>
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1516685304081-de7947d419d8?
